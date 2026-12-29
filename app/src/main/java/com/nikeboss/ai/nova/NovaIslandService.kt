@@ -223,7 +223,13 @@ class NovaIslandService : Service(), NovaEar.Listener {
 
             io.execute {
                 val result = runCatching {
-                    NovaNet.voice(this, wav, "audio/wav", "nova.wav", snapshot, wake)
+                    // С wake=true имя проверяет сервер, поэтому такое аудио идёт по старому пути
+                    val heard = if (wake) null else NovaAsr.transcribe(this, wav)
+                    if (heard == null) {
+                        NovaNet.voice(this, wav, "audio/wav", "nova.wav", snapshot, wake)
+                    } else {
+                        NovaNet.chat(this, snapshot + ChatMessage("user", heard)).copy(heard = heard)
+                    }
                 }
                 main.post {
                     main.removeCallbacks(slow)

@@ -29,6 +29,9 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
 
+      - name: Build TinyASR
+        run: bash native/build.sh
+
       # Шаг 2: Собираем всё
       - name: Build APK
         env:
