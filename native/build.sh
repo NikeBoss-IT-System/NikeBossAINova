@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Сборка libnovaasr.so и загрузка модели TinyASR (запускается из корня репозитория)
 set -euo pipefail
+export CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS="-C target-feature=+neon"
 REV=c2e03f26442ab2e4b9e14c3919a85eede2f86d84
 NDK="${ANDROID_NDK_LATEST_HOME:?не задан путь к NDK}"
 BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
