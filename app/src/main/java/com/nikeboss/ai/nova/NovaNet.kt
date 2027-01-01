@@ -17,7 +17,7 @@ import java.util.Locale
 /** Все запросы к серверу. Вызывать не из главного потока. */
 object NovaNet {
 
-    private const val SERVER = "https://nikeboss-ai.duckdns.org"
+    private const val SERVER = "https://novaai.nikeboss.site"
     private const val NO_INTERNET = "Нет интернета. Проверь подключение."
 
     fun online(context: Context): Boolean {
